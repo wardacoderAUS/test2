@@ -22,7 +22,7 @@ void producer_1(void *pvParameters) {
 
 /* Producer 2 Task */
 void producer_2(void *pvParameters) {
-    char c = 'A';
+    char c = 'B';
     while (1) {
         xQueueSend(charQueue, &c, portMAX_DELAY);
         ESP_LOGI(TAG, "Produced: %c", c);
@@ -45,7 +45,7 @@ void consumer_task(void *pvParameters) {
     char c;
     while (1) {
         xQueueReceive(charQueue, &c, portMAX_DELAY);
-        ESP_LOGI(TAG, "Consumed: %d", c);
+        ESP_LOGI(TAG, "Consumed: %c", c);
         lcd_i2c_clear(&lcd);
         lcd_i2c_set_cursor(&lcd, 0, 0);
         lcd_i2c_write_str(&lcd, "Recieved:");
@@ -69,7 +69,7 @@ void app_main(void)
     };
     ESP_ERROR_CHECK(lcd_i2c_init(&lcd, &lcd_cfg));
 
-    charQueue = xQueueCreate(5, sizeof(int));
+    charQueue = xQueueCreate(5, sizeof(char));
     if (charQueue == NULL) {
         ESP_LOGE(TAG, "Queue creation failed!");
         return;
